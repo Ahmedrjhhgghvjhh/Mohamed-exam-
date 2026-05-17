@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>اختبار تفاعلي - الإدارة الاستراتيجية (50 سؤال)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #eef2f7 0%, #d9e2ec 100%);
+            padding: 2rem 1rem;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .quiz-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .quiz-container {
+            background: #ffffff;
+            padding: 2rem 1.8rem;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.2s;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e4a76;
+            font-weight: 800;
+            font-size: 1.9rem;
+            border-bottom: 4px solid #2c7cb6;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #1e4a76, #2c7cb6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .exam-header {
+            background: #ecf7ff;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stats {
+            font-weight: 700;
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: #0c4a6e;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #0c4a6e;
+            border-right: 6px solid #2c7cb6;
+            padding-right: 1rem;
+            margin: 1.5rem 0 1.2rem 0;
+            font-size: 1.45rem;
+            font-weight: 700;
+            background: #ecf7ff;
+            padding: 0.85rem 1rem;
+            border-radius: 1rem 0.5rem 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .page-ref {
+            font-size: 0.75rem;
+            font-weight: normal;
+            background: #d4e6f1;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            color: #155e8a;
+        }
+
+        .question-card {
+            background: #fefefe;
+            border: 1px solid #e2edf7;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            padding: 1.2rem 1.5rem;
+            transition: 0.1s ease;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            background: #2c7cb6;
+            color: white;
+            border-radius: 40px;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            margin-right: 2rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafd;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #cbdde9;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option-label.selected {
+            background: #e3f0fa;
+            border-color: #2c7cb6;
+            box-shadow: 0 2px 6px rgba(44,124,182,0.1);
+        }
+
+        input[type="radio"] {
+            accent-color: #2c7cb6;
+            width: 18px;
+            height: 18px;
+        }
+
+        .truefalse-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-submit {
+            background: #1e4a76;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            margin: 2rem 0 1rem;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #0f3b5e;
+            transform: translateY(-2px);
+        }
+
+        .result-area {
+            background: #eef3fa;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-right: 6px solid #2c7cb6;
+        }
+
+        .score-detail {
+            font-size: 0.95rem;
+            color: #155e8a;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #5f7f9e;
+        }
+
+        @media (max-width: 680px) {
+            .quiz-container { padding: 1rem; }
+            .question-card { padding: 1rem; }
+            .options { margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+<div class="quiz-container">
+    <h1>📘 اختبار تفاعلي: الإدارة الاستراتيجية<br><span style="font-size: 1rem;">(50 سؤال – صح أم خطأ)</span></h1>
+    <div class="exam-header">
+        <span>📌 المفاهيم الأساسية – التحليل – الصياغة – التنفيذ – التقييم</span>
+        <span class="stats" id="progressStats">0 تم الإجابة / 50 سؤالاً</span>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <button type="button" class="btn-submit" id="submitExam">✅ تصحيح الاختبار وحساب النتيجة</button>
+
+    <div id="resultBox" class="result-area" style="display: none;"></div>
+    <footer>📖 اختبار شامل في الإدارة الاستراتيجية – 50 سؤالاً مع التصحيح التلقائي والإجابات التفصيلية</footer>
+</div>
+</div>
+
+<script>
+    // ===================== جميع الأسئلة (50 سؤال صح/خطأ) =====================
+    const allQuestions = [
+        { text: "تركز الإدارة الاستراتيجية بشكل أساسي على الأجل الطويل والتخطيط الاستباقي المستقبلي.", correctAnswer: "صح", explanation: "الإدارة الاستراتيجية تهتم بالتخطيط طويل المدى ورسم مسار المستقبل." },
+        { text: "تشمل الإدارة الاستراتيجية صياغة الاستراتيجية وتنفيذها فقط، بينما لا تتضمن مرحلة تحليل البيئة والمراقبة.", correctAnswer: "خطأ", explanation: "تتضمن الإدارة الاستراتيجية مرحلة تحليل البيئة والمراقبة والتقييم كأركان أساسية لا غنى عنها." },
+        { text: "كلمة 'استراتيجية' مشتقة من الكلمة اليونانية القديمة 'Strategos' وتعني 'فن قيادة الجيوش'.", correctAnswer: "صح", explanation: "صحيح، الكلمة يونانية الأصل وتعني فن قيادة الجيوش." },
+        { text: "تشمل مرحلة المراقبة والتقييم التقييم المستمر وتعديل الاستراتيجية عند الحاجة، بينما التخطيط الاستراتيجي لا يتضمن ذلك.", correctAnswer: "صح", explanation: "صحيح، المراقبة المستمرة من أهم عناصر الإدارة الاستراتيجية لضمان التكيف." },
+        { text: "تعتبر الإدارة الاستراتيجية في المنظمات المعاصرة خياراً ترفيهياً وليس ضرورة حتمية.", correctAnswer: "خطأ", explanation: "تعتبر الإدارة الاستراتيجية ضرورة حتمية لبقاء المنظمات ونموها واستمراريتها." },
+        { text: "الرؤية هي الوصف الذي يركز على ما تقوم به المنظمة حالياً وسبب وجودها في الوقت الحاضر.", correctAnswer: "خطأ", explanation: "الرسالة هي ما تركز على الحاضر (ماذا نفعل الآن)، أما الرؤية فتركز على المستقبل (أين نريد أن نكون)." },
+        { text: "تُوضع الرؤية الاستراتيجية عادة لفترة تتراوح بين خمس إلى عشر سنوات أو أطول.", correctAnswer: "صح", explanation: "صحيح، الرؤية تمتد لخمس سنوات أو أكثر وتعبر عن الطموح البعيد." },
+        { text: "الميزة التنافسية هي ما يجعل المنظمة تتشابه مع منافسيها لضمان الاستقرار في السوق.", correctAnswer: "خطأ", explanation: "الميزة التنافسية هي ما يجعل المنظمة تتفوق وتتميز عن المنافسين، وليس التشابه معهم." },
+        { text: "الأهداف الاستراتيجية يجب أن تكون محددة وقابلة للقياس (SMART) ولا يكفي أن تكون طموحة فقط.", correctAnswer: "صح", explanation: "صحيح، الأهداف يجب أن تتبع معايير SMART لتكون فعالة وقابلة للتحقيق." },
+        { text: "يجب أن تكون القيم الأساسية للمنظمة محدودة عادة من ثلاث إلى خمس قيم لتبقى مؤثرة وواضحة.", correctAnswer: "صح", explanation: "صحيح، عدد القيم المثالي هو 3-5 قيم حتى تظل مركزة ومؤثرة." },
+        { text: "الإدارة الاستراتيجية مسؤولية تشاركية تشمل جميع مستويات المنظمة وليس الإدارة العليا فقط.", correctAnswer: "صح", explanation: "صحيح، نجاح الاستراتيجية يحتاج مشاركة الجميع من الإدارة العليا إلى الموظفين." },
+        { text: "التخطيط الاستراتيجي والإدارة الاستراتيجية مصطلحان يختلفان في المعنى، فالأول جزء من الثاني وليس مرادفاً له.", correctAnswer: "صح", explanation: "صحيح، التخطيط الاستراتيجي جزء من الإدارة الاستراتيجية الأوسع التي تشمل التنفيذ والمتابعة." },
+        { text: "يركز التخطيط الاستراتيجي على عملية التنفيذ الميداني اليومي للخطط والقرارات.", correctAnswer: "خطأ", explanation: "التخطيط الاستراتيجي يركز على الصياغة والتخطيط، أما التنفيذ فهو جزء من الإدارة الاستراتيجية." },
+        { text: "الإدارة الاستراتيجية أضيق وأقل شمولاً من التخطيط الاستراتيجي، لأنها لا تشمل المراقبة والتعديل.", correctAnswer: "خطأ", explanation: "الإدارة الاستراتيجية أوسع وأشمل وتشمل الصياغة والتنفيذ والمراقبة والتعديل." },
+        { text: "التخطيط الاستراتيجي يهتم بالصياغة وتحديد الأهداف والمسارات، بينما التنفيذ الميداني جزء من الإدارة الاستراتيجية.", correctAnswer: "صح", explanation: "صحيح، هذا التوصيف دقيق ويميز بين المفهومين." },
+        { text: "الخطوة الأولى في تطوير الاستراتيجية هي تقييم الوضع الحالي للمنظمة بشكل شامل وموضوعي.", correctAnswer: "صح", explanation: "صحيح، التحليل والتقييم للوضع الحالي هو الخطوة الأولى والأساسية." },
+        { text: "تطوير الاستراتيجية يتضمن تحليل البيئة الخارجية لتحديد نقاط القوة والضعف الداخلية.", correctAnswer: "خطأ", explanation: "البيئة الخارجية تحدد الفرص والتهديدات، والداخلية تحدد نقاط القوة والضعف." },
+        { text: "في عملية تطوير الاستراتيجية، يجب تطوير بدائل متعددة ثم تقييمها واختيار الأنسب منها.", correctAnswer: "صح", explanation: "صحيح، من المهم وجود بدائل استراتيجية قبل اختيار الأنسب." },
+        { text: "تحديد الأهداف الاستراتيجية يجب أن يأتي قبل البدء في التحليل الداخلي والخارجي وتحديد الرؤية.", correctAnswer: "خطأ", explanation: "التحليل وتحديد الرؤية يأتي قبل تحديد الأهداف لتكون واقعية ومبنية على معطيات دقيقة." },
+        { text: "إن تقسيم الخطة التنفيذية إلى مراحل زمنية هو أمر ضروري لضمان التنفيذ المنظم والمتابعة الفعالة.", correctAnswer: "صح", explanation: "صحيح، التقسيم الزمني يسهل المتابعة والتقييم." },
+        { text: "مشاركة الموارد البشرية من مستويات مختلفة في صياغة الاستراتيجية يزيد من مقاومة التغيير عند التنفيذ.", correctAnswer: "خطأ", explanation: "المشاركة تقلل من مقاومة التغيير وتزيد الالتزام والولاء للاستراتيجية." },
+        { text: "معايير SMART تعني أن تكون الأهداف محددة وقابلة للقياس وقابلة للتحقيق وذات صلة ومحددة زمنياً.", correctAnswer: "صح", explanation: "صحيح، هذا هو تعريف SMART المعتمد." },
+        { text: "الخطة التنفيذية تحتاج إلى تحديد المسؤوليات بوضوح كركيزة أساسية للعمل.", correctAnswer: "صح", explanation: "صحيح، تحديد المسؤوليات ضروري لنجاح التنفيذ." },
+        { text: "تعديل الرؤية والرسالة قد يكون ضرورياً بناءً على نتائج التحليل الاستراتيجي الجديد.", correctAnswer: "صح", explanation: "صحيح، الرؤية والرسالة قابلة للمراجعة والتطوير." },
+        { text: "الإدارة الاستراتيجية عملية ديناميكية مستمرة تستوجب التعديل والمراجعة الدورية، وليست قالبًا ثابتًا يُطبّق لمرة واحدة.", correctAnswer: "صح", explanation: "صحيح، الإدارة الاستراتيجية متجددة ومستمرة لتواكب المتغيرات." },
+        { text: "كلمة SWOT هي اختصار لـ: Strengths و Weaknesses و Opportunities و Threats.", correctAnswer: "صح", explanation: "صحيح، هذا هو الاختصار الصحيح لأداة التحليل الاستراتيجي." },
+        { text: "نقاط القوة والضعف في تحليل SWOT تنتمي إلى التحليل الداخلي للمنظمة.", correctAnswer: "صح", explanation: "صحيح، نقاط القوة والضعف داخلية، بينما الفرص والتهديدات خارجية." },
+        { text: "تحليل SWOT يفصل تماماً بين البيئة الداخلية والخارجية ولا يجمعهما في أي إطار تحليلي متكامل.", correctAnswer: "خطأ", explanation: "تحليل SWOT يدمج بين البيئة الداخلية والخارجية في إطار تحليلي متكامل." },
+        { text: "نقاط الضعف في تحليل SWOT هي الظروف الخارجية السلبية التي تهدد المنظمة.", correctAnswer: "خطأ", explanation: "نقاط الضعف داخلية، أما التهديدات فهي الظروف الخارجية السلبية." },
+        { text: "تحديد نقاط القوة يساعد المنظمة على بناء ميزتها التنافسية واستثمار الفرص المتاحة.", correctAnswer: "صح", explanation: "صحيح، نقاط القوة هي أساس الميزة التنافسية." },
+        { text: "الفرص في تحليل SWOT هي ظروف خارجية إيجابية يمكن للمنظمة الاستفادة منها.", correctAnswer: "صح", explanation: "صحيح، الفرص تأتي من البيئة الخارجية." },
+        { text: "التطور التكنولوجي الجديد الذي يفتح أسواقاً جديدة يُصنّف كأحد التهديدات الخارجية في تحليل SWOT.", correctAnswer: "خطأ", explanation: "التطور التكنولوجي الجديد يُصنف كفرصة واعدة وليس تهديداً." },
+        { text: "دخول منافس قوي جديد إلى السوق يُعد تهديداً خارجياً وليس نقطة ضعف داخلية.", correctAnswer: "صح", explanation: "صحيح، المنافسون الجدد يمثلون تهديدات خارجية." },
+        { text: "تحليل SWOT يمكن استخدامه لمساعدة المنظمة على اتخاذ قرارات استراتيجية ذكية تستثمر القوة وتواجه التهديدات.", correctAnswer: "صح", explanation: "صحيح، هذا هو الهدف الأساسي من SWOT." },
+        { text: "يُعد تحليل SWOT من أهم الأدوات المستخدمة في التحليل الاستراتيجي الشامل وليس أداة ثانوية.", correctAnswer: "صح", explanation: "صحيح، SWOT أداة أساسية ومهمة." },
+        { text: "مرحلة التنفيذ الاستراتيجي هي ربما أصعب المراحل وأكثرها تعقيداً في الإدارة الاستراتيجية.", correctAnswer: "صح", explanation: "صحيح، التنفيذ هو أصعب مرحلة لأنها تواجه مقاومة وتحديات." },
+        { text: "مراحل الإدارة الاستراتيجية الأربعة هي: التحليل والتقييم، وصياغة الاستراتيجية، والتنفيذ، والمراقبة والتقييم والتعديل.", correctAnswer: "صح", explanation: "صحيح، هذه هي المراحل الأربع الأساسية." },
+        { text: "الاستراتيجية الرائعة على الورق قد تفشل في التنفيذ إذا لم يُخطّط لها بعناية وتُبنى قدرات تنفيذية كافية.", correctAnswer: "صح", explanation: "صحيح، التنفيذ يحتاج إلى قدرات وخطط دقيقة." },
+        { text: "مرحلة المراقبة والتقييم هي حدث يقع مرة واحدة فقط في نهاية السنة لتسجيل النتائج.", correctAnswer: "خطأ", explanation: "المراقبة والتقييم عمليات مستمرة ودورية وليست لمرة واحدة." },
+        { text: "إدارة التغيير تتطلب التعامل مع مقاومة الموظفين بتعاطف وحكمة لا بالإقصاء والإكراه.", correctAnswer: "صح", explanation: "صحيح، التعاطف والحكمة أساس إدارة التغيير الناجحة." },
+        { text: "توفير الرؤية الواضحة والشاملة تُسهّل على الموظفين اتخاذ القرارات المتوافقة مع الأهداف الاستراتيجية.", correctAnswer: "صح", explanation: "صحيح، الرؤية الواضحة توجه القرارات اليومية." },
+        { text: "التنافس الشرس في السوق يجعل الحاجة إلى فهم الموقع التنافسي للمنظمة أمراً ثانوياً وخياراً ترفيهياً.", correctAnswer: "خطأ", explanation: "التنافس الشرس يجعل فهم الموقع التنافسي ضرورة قصوى." },
+        { text: "تخصيص الموارد يُعد جزءاً أساسياً من مرحلة التنفيذ الاستراتيجي، وليس مرحلة الصياغة فقط.", correctAnswer: "صح", explanation: "صحيح، تخصيص الموارد من أهم مهام التنفيذ." },
+        { text: "استراتيجية الموارد البشرية يجب أن تسير في انسجام تام مع الاستراتيجية الكلية للمنظمة.", correctAnswer: "صح", explanation: "صحيح، التوافق الاستراتيجي ضروري لنجاح أي منظمة." },
+        { text: "مرحلة التحليل والتقييم الاستراتيجي تهتم بفهم الوضع الراهن للمنظمة وبيئتها الداخلية والخارجية بعمق.", correctAnswer: "صح", explanation: "صحيح، هذا هو جوهر مرحلة التحليل الاستراتيجي." },
+        { text: "مؤشرات الأداء الرئيسية KPIs هي مقاييس قابلة للقياس تعكس مدى التقدم في تحقيق الأهداف الاستراتيجية.", correctAnswer: "صح", explanation: "صحيح، هذا تعريف KPIs." },
+        { text: "رضا العملاء ومعدل الاحتفاظ بهم يندرجان ضمن مؤشرات الأداء الخارجية المتعلقة بالعملاء لا المالية.", correctAnswer: "صح", explanation: "صحيح، هذه مؤشرات في منظور العملاء ضمن بطاقة الأداء المتوازن." },
+        { text: "يُنصح بأن تكون مؤشرات الأداء الرئيسية KPIs محدودة ومركزة حتى لا تشتت الانتباه.", correctAnswer: "صح", explanation: "صحيح، التركيز على المؤشرات الحيوية أفضل من الكم الهائل." },
+        { text: "لوحات القيادة (Dashboards) هي أدوات بصرية تعرض مؤشرات الأداء الرئيسية بشكل واضح ومفهوم.", correctAnswer: "صح", explanation: "صحيح، لوحات القيادة تسهل متابعة الأداء." },
+        { text: "يجب أن ترتبط مؤشرات الأداء الرئيسية KPIs ارتباطاً مباشراً وواضحاً بالأهداف الاستراتيجية للمنظمة.", correctAnswer: "صح", explanation: "صحيح، الارتباط بالأهداف شرط أساسي لنجاح KPIs." }
+    ];
+
+    const totalQuestions = allQuestions.length;
+    let userAnswers = new Array(totalQuestions).fill(null);
+
+    // بناء واجهة الأسئلة
+    function buildExam() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+
+        allQuestions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.setAttribute('data-qid', idx);
+            card.innerHTML = `
+                <div class="question-text">
+                    <span class="q-num">${idx + 1}</span>
+                    <span>${q.text}</span>
+                </div>
+                <div class="options truefalse-group">
+                    <label class="option-label" data-val="صح">
+                        <input type="radio" name="q_${idx}" value="صح"> ✔ صح
+                    </label>
+                    <label class="option-label" data-val="خطأ">
+                        <input type="radio" name="q_${idx}" value="خطأ"> ✘ خطأ
+                    </label>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        attachEvents();
+        updateProgress();
+    }
+
+    function attachEvents() {
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.removeEventListener('click', label._handler);
+            const handler = function(e) {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+                const parentOptions = this.closest('.options');
+                if (parentOptions) {
+                    parentOptions.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+                }
+                this.classList.add('selected');
+                updateProgress();
+            };
+            label.addEventListener('click', handler);
+            label._handler = handler;
+
+            const radio = label.querySelector('input');
+            if (radio && radio.checked) label.classList.add('selected');
+            radio?.addEventListener('change', function() {
+                if (this.checked) {
+                    const containerOpt = this.closest('.options');
+                    containerOpt.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+                    this.closest('.option-label')?.classList.add('selected');
+                    updateProgress();
+                }
+            });
+        });
+    }
+
+    function updateProgress() {
+        let answered = 0;
+        for (let i = 0; i < totalQuestions; i++) {
+            const selected = document.querySelector(`input[name="q_${i}"]:checked`);
+            if (selected) {
+                userAnswers[i] = selected.value;
+                answered++;
+            } else {
+                userAnswers[i] = null;
+            }
+        }
+        document.getElementById('progressStats').innerText = `${answered} تم الإجابة / ${totalQuestions} سؤالاً`;
+    }
+
+    function submitExam() {
+        let totalScore = 0;
+        const details = [];
+
+        for (let i = 0; i < totalQuestions; i++) {
+            const selectedRadio = document.querySelector(`input[name="q_${i}"]:checked`);
+            const userAnswer = selectedRadio ? selectedRadio.value : null;
+            const isCorrect = (userAnswer === allQuestions[i].correctAnswer);
+            if (isCorrect && userAnswer !== null) totalScore++;
+
+            details.push({
+                num: i + 1,
+                text: allQuestions[i].text,
+                userAnswer: userAnswer || 'لم يجب',
+                correct: allQuestions[i].correctAnswer,
+                explanation: allQuestions[i].explanation,
+                isCorrect: isCorrect && userAnswer !== null
+            });
+        }
+
+        const percentage = (totalScore / totalQuestions) * 100;
+        let resultHtml = `<div style="font-size:1.4rem;">🎯 النتيجة النهائية: ${totalScore} / ${totalQuestions}</div>`;
+        resultHtml += `<div class="score-detail">📊 النسبة المئوية: ${percentage.toFixed(1)}%</div>`;
+        resultHtml += `<div class="score-detail">✔️ إجابات صحيحة: ${totalScore} | ❌ خاطئة/غير مجاب: ${totalQuestions - totalScore}</div>`;
+        
+        let gradeMessage = '';
+        if (percentage >= 90) gradeMessage = '🌟 ممتاز – مستوى عالٍ جداً';
+        else if (percentage >= 75) gradeMessage = '👍 جيد جداً – أداء متميز';
+        else if (percentage >= 60) gradeMessage = '📘 جيد – تحتاج إلى مراجعة بعض النقاط';
+        else gradeMessage = '📚 تحتاج إلى دراسة أكثر – راجع المفاهيم الأساسية';
+        resultHtml += `<div class="score-detail" style="margin-top:8px;">${gradeMessage}</div>`;
+        
+        resultHtml += `<button id="toggleDetailsBtn" style="margin-top: 16px; background: #2c7cb6; border: none; padding: 8px 24px; border-radius: 50px; color: white; cursor: pointer; font-weight: bold;">📋 عرض التفاصيل والإجابات</button>`;
+        resultHtml += `<div id="detailedFeedback" style="display: none; margin-top: 20px; text-align: right; max-height: 400px; overflow-y: auto;">`;
+        
+        details.forEach(d => {
+            const statusIcon = d.isCorrect ? '✅' : '❌';
+            resultHtml += `<div style="border-bottom:1px solid #dce7f0; padding: 10px 0;">
+                <strong>${statusIcon} سؤال ${d.num}:</strong> ${d.text}<br>
+                <span style="font-size:0.85rem;">📌 إجابتك: ${d.userAnswer} | الإجابة الصحيحة: ${d.correct}</span><br>
+                ${!d.isCorrect ? `<span style="font-size:0.8rem; color:#b45309;">💡 التوضيح: ${d.explanation}</span>` : `<span style="font-size:0.8rem; color:#0f6e3f;">✓ ${d.explanation}</span>`}
+            </div>`;
+        });
+        resultHtml += `</div>`;
+
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = resultHtml;
+
+        const toggleBtn = document.getElementById('toggleDetailsBtn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                const detailsDiv = document.getElementById('detailedFeedback');
+                if (detailsDiv.style.display === 'none') {
+                    detailsDiv.style.display = 'block';
+                    toggleBtn.textContent = '📖 إخفاء التفاصيل';
+                } else {
+                    detailsDiv.style.display = 'none';
+                    toggleBtn.textContent = '📋 عرض التفاصيل والإجابات';
+                }
+            });
+        }
+        window.scrollTo({ top: document.getElementById('resultBox').offsetTop - 20, behavior: 'smooth' });
+    }
+
+    buildExam();
+    document.getElementById('submitExam').addEventListener('click', submitExam);
+</script>
+</body>
+</html>
